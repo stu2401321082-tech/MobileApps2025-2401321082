@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/taskListFragment">
+
+    <fragment
+        android:id="@+id/taskListFragment"
+        android:name="bg.pu.mobileapps.tasks.ui.list.TaskListFragment"
+        android:label="@string/title_tasks" />
+
+    <fragment
+        android:id="@+id/taskEditFragment"
+        android:name="bg.pu.mobileapps.tasks.ui.edit.TaskEditFragment"
+        android:label="@string/title_task" />
+</navigation>

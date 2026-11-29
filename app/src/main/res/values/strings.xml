@@ -1,3 +1,9 @@
 <resources>
-    <string name="app_name">MobileApps2025</string>
+    <string name="app_name">Моите задачи</string>
+    <string name="title_tasks">Задачи</string>
+    <string name="title_task">Задача</string>
+    <string name="empty_tasks">Няма задачи. Натиснете +, за да добавите.</string>
+    <string name="add_task">Добави задача</string>
+    <string name="hint_title">Заглавие</string>
+    <string name="save">Запази</string>
 </resources>
