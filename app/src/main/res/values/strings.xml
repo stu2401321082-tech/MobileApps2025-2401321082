@@ -6,4 +6,6 @@
     <string name="add_task">Добави задача</string>
     <string name="hint_title">Заглавие</string>
     <string name="save">Запази</string>
+    <string name="hint_description">Описание (по избор)</string>
+    <string name="error_empty_title">Заглавието е задължително</string>
 </resources>
