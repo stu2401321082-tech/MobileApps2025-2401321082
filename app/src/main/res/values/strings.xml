@@ -8,4 +8,14 @@
     <string name="save">Запази</string>
     <string name="hint_description">Описание (по избор)</string>
     <string name="error_empty_title">Заглавието е задължително</string>
+    <string name="label_priority">Приоритет</string>
+    <string name="priority_low">Нисък</string>
+    <string name="priority_medium">Среден</string>
+    <string name="priority_high">Висок</string>
+    <string name="priority_format">Приоритет: %1$s</string>
+    <string name="mark_done">Маркирай като изпълнена</string>
+    <string name="delete">Изтрий</string>
+    <string name="cancel">Отказ</string>
+    <string name="delete_confirm_title">Изтриване на задача</string>
+    <string name="delete_confirm_message">Сигурни ли сте, че искате да изтриете тази задача?</string>
 </resources>

@@ -12,5 +12,11 @@
     <fragment
         android:id="@+id/taskEditFragment"
         android:name="bg.pu.mobileapps.tasks.ui.edit.TaskEditFragment"
-        android:label="@string/title_task" />
+        android:label="@string/title_task">
+
+        <argument
+            android:name="taskId"
+            android:defaultValue="-1L"
+            app:argType="long" />
+    </fragment>
 </navigation>
