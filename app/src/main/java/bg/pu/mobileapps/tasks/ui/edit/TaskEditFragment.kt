@@ -16,6 +16,9 @@ import bg.pu.mobileapps.tasks.R
 import bg.pu.mobileapps.tasks.data.Priority
 import bg.pu.mobileapps.tasks.data.Task
 import bg.pu.mobileapps.tasks.databinding.FragmentTaskEditBinding
+import bg.pu.mobileapps.tasks.util.ShareHelper
+import bg.pu.mobileapps.tasks.util.ShareTextBuilder
+import bg.pu.mobileapps.tasks.util.SharedTextParser
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class TaskEditFragment : Fragment() {
@@ -38,7 +41,17 @@ class TaskEditFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         val taskId = arguments?.getLong(ARG_TASK_ID, -1L) ?: -1L
+        val sharedText = arguments?.getString(ARG_SHARED_TEXT)
+
         viewModel.load(taskId)
+
+        // Нова задача от текст, споделен от друго приложение
+        if (taskId <= 0 && sharedText != null && !viewModel.formInitialized) {
+            viewModel.formInitialized = true
+            val parsed = SharedTextParser.parse(sharedText)
+            binding.titleInput.setText(parsed.title)
+            binding.descriptionInput.setText(parsed.description)
+        }
 
         viewModel.task.observe(viewLifecycleOwner) { task ->
             if (task != null && !viewModel.formInitialized) {
@@ -72,13 +85,25 @@ class TaskEditFragment : Fragment() {
                 }
 
                 override fun onPrepareMenu(menu: Menu) {
-                    menu.findItem(R.id.action_delete)?.isVisible = viewModel.task.value != null
+                    // Сподели и Изтрий се виждат само при съществуваща задача.
+                    val isExisting = viewModel.task.value != null
+                    menu.findItem(R.id.action_share)?.isVisible = isExisting
+                    menu.findItem(R.id.action_delete)?.isVisible = isExisting
                 }
 
                 override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
-                    if (menuItem.itemId != R.id.action_delete) return false
-                    confirmDelete()
-                    return true
+                    val task = viewModel.task.value ?: return false
+                    return when (menuItem.itemId) {
+                        R.id.action_share -> {
+                            ShareHelper.share(requireContext(), ShareTextBuilder.build(task))
+                            true
+                        }
+                        R.id.action_delete -> {
+                            confirmDelete()
+                            true
+                        }
+                        else -> false
+                    }
                 }
             },
             viewLifecycleOwner,
@@ -120,5 +145,6 @@ class TaskEditFragment : Fragment() {
 
     companion object {
         const val ARG_TASK_ID = "taskId"
+        const val ARG_SHARED_TEXT = "sharedText"
     }
 }

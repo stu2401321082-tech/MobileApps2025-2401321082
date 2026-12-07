@@ -10,6 +10,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import bg.pu.mobileapps.tasks.TasksApp
 import bg.pu.mobileapps.tasks.data.Task
 import bg.pu.mobileapps.tasks.data.TaskRepository
+import bg.pu.mobileapps.tasks.util.ShareTextBuilder
 import kotlinx.coroutines.launch
 
 class TaskListViewModel(private val repository: TaskRepository) : ViewModel() {
@@ -21,6 +22,12 @@ class TaskListViewModel(private val repository: TaskRepository) : ViewModel() {
         viewModelScope.launch {
             repository.update(task.copy(isDone = !task.isDone))
         }
+    }
+
+
+    fun shareAllText(): String? {
+        val current = tasks.value.orEmpty()
+        return if (current.isEmpty()) null else ShareTextBuilder.buildList(current)
     }
 
     companion object {

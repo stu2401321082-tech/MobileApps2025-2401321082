@@ -18,5 +18,11 @@
             android:name="taskId"
             android:defaultValue="-1L"
             app:argType="long" />
+
+        <argument
+            android:name="sharedText"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
     </fragment>
 </navigation>

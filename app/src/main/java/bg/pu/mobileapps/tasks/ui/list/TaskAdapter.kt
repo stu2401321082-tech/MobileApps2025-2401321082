@@ -14,7 +14,8 @@ import bg.pu.mobileapps.tasks.databinding.ItemTaskBinding
 
 class TaskAdapter(
     private val onClick: (Task) -> Unit,
-    private val onToggleDone: (Task) -> Unit
+    private val onToggleDone: (Task) -> Unit,
+    private val onShare: (Task) -> Unit
 ) : ListAdapter<Task, TaskAdapter.TaskViewHolder>(DiffCallback) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TaskViewHolder {
@@ -48,6 +49,7 @@ class TaskAdapter(
 
             binding.root.setOnClickListener { onClick(task) }
             binding.checkDone.setOnClickListener { onToggleDone(task) }
+            binding.shareButton.setOnClickListener { onShare(task) }
         }
     }
 
